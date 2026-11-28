@@ -1,9 +1,17 @@
-
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import TypedText from "../components/TypedText.astro";
 
 const apps = [
+    {
+        title: "Sound Library",
+        category: "Audio / Creative",
+        description:
+            "A curated collection of original ambient soundscapes designed for relaxation, meditation, and deep focus.",
+        href: "https://nickbournias.github.io/sound-library/",
+        tech: ["JavaScript", "Web Audio", "HTML", "CSS"],
+        external: true,
+    },
     {
         title: "Bike Map",
         category: "Maps / Cycling",
@@ -22,31 +30,6 @@ const apps = [
         tech: ["JavaScript", "Canvas", "Generative Art"],
         external: false,
     },
-    {
-        title: "Audio Visualizer",
-        category: "Audio / Visual",
-        description: "Drop in an audio file, and watch it come to life!",
-        href: "https://nickbournias.github.io/ambient-visualizer/",
-        tech: ["JavaScript", "Audio", "Visuals"],
-        external: true,
-    },
-    {
-        title: "Ambient Generator",
-        category: "Audio / Visual",
-        description: "Play a sound and enjoy!",
-        href: "https://nickbournias.github.io/ambient-generator/",
-        tech: ["JavaScript", "Audio", "Visuals"],
-        external: true,
-    },
-    {
-        title: "BPM Detector",
-        category: "Audio",
-        description:
-            "A lightweight browser tool for estimating the tempo of music in beats per minute.",
-        href: "https://nickbournias.github.io/bpm-detector/",
-        tech: ["JavaScript", "Audio"],
-        external: true,
-    },
 ];
 ---
 
@@ -62,55 +45,42 @@ const apps = [
                 <h1 class="page-title">Things I’ve built.</h1>
 
                 <p class="page-intro">
-                    <TypedText
-                        text="Some small apps I've created for fun. Audio visualizers, games, utilities, and more."
-                    />
+                    <TypedText text="Some small apps I've created for fun." />
                 </p>
 
-                <p class="mobile-note content-secondary">
-                    Some projects are best experienced on desktop.
-                </p>
             </header>
 
             <div class="divider"></div>
 
             <div class="apps-list">
-                {
-                    apps.map((app) => (
-                        <a
-                            class="app-entry"
-                            href={app.href}
-                            target={app.external ? "_blank" : undefined}
-                            rel={
-                                app.external ? "noopener noreferrer" : undefined
-                            }
-                        >
-                            <div class="app-content">
-                                <div class="app-meta content-label">
-                                    <span>{app.category}</span>
-                                </div>
-
-                                <h2>{app.title}</h2>
-
-                                <p class="content-text">
-                                    {app.description}
-                                </p>
-
-                                <div class="app-tech">
-                                    {app.tech.map((item) => (
-                                        <span class="content-label">
-                                            {item}
-                                        </span>
-                                    ))}
-                                </div>
+                {apps.map((app) => (
+                    <a
+                        class="app-entry"
+                        href={app.href}
+                        target={app.external ? "_blank" : undefined}
+                        rel={app.external ? "noopener noreferrer" : undefined}
+                    >
+                        <div class="app-content">
+                            <div class="app-meta content-label">
+                                <span>{app.category}</span>
                             </div>
 
-                            <div class="app-arrow" aria-hidden="true">
-                                ↗︎
+                            <h2>{app.title}</h2>
+
+                            <p class="content-text">{app.description}</p>
+
+                            <div class="app-tech">
+                                {app.tech.map((item) => (
+                                    <span class="content-label">{item}</span>
+                                ))}
                             </div>
-                        </a>
-                    ))
-                }
+                        </div>
+
+                        <div class="app-arrow" aria-hidden="true">
+                            ↗︎
+                        </div>
+                    </a>
+                ))}
             </div>
 
             <div class="github-footer content-secondary">
